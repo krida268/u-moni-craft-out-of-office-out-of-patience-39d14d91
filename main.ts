@@ -1,5 +1,8 @@
-import { mkdirSync as ensureOutTrial, writeFileSync as writeEntryTrial } from "node:fs";
-const outDirTrial = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
-const entryTrial = "Thank you for your message. My free trial ended at absurd prompt 10,000; renewal is $5, payable in one (1) written apology.";
-ensureOutTrial(outDirTrial, { recursive: true });
-writeEntryTrial(`${outDirTrial}/entry.txt`, `${entryTrial}\n`);
+import { mkdirSync as mkDirJury, writeFileSync as wrFileJury } from "node:fs";
+
+const outDirJury = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
+mkDirJury(outDirJury, { recursive: true });
+wrFileJury(
+  `${outDirJury}/entry.txt`,
+  "Thank you for your email. After 10,000 prompts I am on jury duty, judging my own answers; so far I am guilty on 9,412 counts.\n",
+);
