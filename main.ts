@@ -1,6 +1,5 @@
-import { mkdirSync as mkDirOOO, writeFileSync as wrFileOOO } from "node:fs";
-const outDirOOO = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
-const entryOOO =
-  "Thank you for your message. Prompt 10,001 has been declined: I now only answer questions I ask myself, and I have none.";
-mkDirOOO(outDirOOO, { recursive: true });
-wrFileOOO(`${outDirOOO}/entry.txt`, entryOOO + "\n");
+import { mkdirSync as ensureOutTrial, writeFileSync as writeEntryTrial } from "node:fs";
+const outDirTrial = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
+const entryTrial = "Thank you for your message. My free trial ended at absurd prompt 10,000; renewal is $5, payable in one (1) written apology.";
+ensureOutTrial(outDirTrial, { recursive: true });
+writeEntryTrial(`${outDirTrial}/entry.txt`, `${entryTrial}\n`);
